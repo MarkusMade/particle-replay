@@ -1,0 +1,65 @@
+name: Publish ParticleReplay
+on:
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: particle-replay-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'markusmade/particle-replay' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm audit --package-lock-only --ignore-scripts --audit-level=high
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: app/dist/
+
+  deploy:
+    needs: build
+    if: github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # The owner enables Pages separately. A run never changes visibility.
+      - name: Verify the public project site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -e '
+            .public == true and .build_type == "workflow" and .cname == null and
+            (.html_url | rtrimstr("/")) == "https://markusmade.github.io/particle-replay"
+          ' > /dev/null || {
+            echo "::error::Check Settings → Pages: select GitHub Actions for the public project URL."
+            exit 1
+          }
+      - name: Deploy reviewed artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

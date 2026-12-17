@@ -1,0 +1,3 @@
+# Keep the verified JSON extracts byte-identical across checkouts.
+* text=auto eol=lf
+*.gif binary
