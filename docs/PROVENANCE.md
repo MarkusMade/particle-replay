@@ -1,6 +1,6 @@
 # Data and credits
 
-The two records below supply all the collision data. The [software inventory](SBOM.cdx.json) covers the npm lockfile. [Third-party notices](../app/THIRD_PARTY_NOTICES.md) accompany the static site. The data licences do not cover the project code, logos or names.
+ParticleReplay’s original code is licensed under the [MIT License](../LICENSE). The two CERN datasets below are CC0 1.0. Third-party components retain their own licences; see the [distribution notices](../app/THIRD_PARTY_NOTICES.md) and [software inventory](SBOM.cdx.json).
 
 ## Rebuild the data
 

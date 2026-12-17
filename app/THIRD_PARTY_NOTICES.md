@@ -1,4 +1,4 @@
-# ParticleReplay — third-party notices
+# ParticleReplay — licence and third-party notices
 
 ## Data included in `public/data`
 
@@ -12,9 +12,12 @@ The separate display event in `public/exhibits/four-muon.json` is derived from T
 
 ## Software and assets
 
+ParticleReplay’s original code is licensed under the MIT License. Third-party components retain their own licences.
+
 The browser bundle includes React 19.3.1, React DOM 19.3.1 and scheduler 0.28.0 (MIT), as well as output helpers from Vite 8.4.0 and Rolldown 1.3.4 (MIT). React DOM retains this additional attribution: **Modernizr 3.0.0pre (Custom Build) | MIT**. The following copyright notices and common MIT terms apply to their respective portions:
 
 ```
+Copyright (c) 2026 MarkusMade
 Copyright (c) Meta Platforms, Inc. and affiliates.
 Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
 Copyright (c) 2024-present VoidZero Inc. & Contributors
@@ -42,4 +45,4 @@ SOFTWARE.
 
 The npm development tools and platform binaries are not shipped with the static site. Data and script paths above are relative to `app/`. See `docs/SBOM.cdx.json`, `package-lock.json` and `docs/PROVENANCE.md` at the repository root for build-time components and exact registry versions. Keep this notice with the static site.
 
-The interface uses installed system fonts. No font files, external illustrations, photographs, logos, sound or third-party detector models are distributed here. No license for the original application code has been selected by its owner.
+The interface uses installed system fonts. No font files, external illustrations, photographs, logos, sound or third-party detector models are distributed here.
