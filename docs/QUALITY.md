@@ -56,7 +56,7 @@ After building, run `npm run test:e2e` on macOS with WebKit and the Swift compil
 
 The [interaction checks](../app/tests/browser-checks.js) cover retries, playback, keyboard focus, comparison, all 55 bins, reduced motion, enlarged text, the eight guide topics and the four-muon display.
 
-All 377 frames of the [README preview](demo.gif) were checked against 1920 × 960 WebKit captures. The 10-second loop uses 20 ms frames during motion and holds the final reading for 2.2 seconds. In a local test, WebKit displayed the opening text after receiving 12 KiB.
+All 377 frames of the 1280 × 640 [README preview](demo.gif) were checked against the original WebKit captures. The 10-second loop uses 20 ms frames during motion and holds the final reading for 2.2 seconds. In a local test, WebKit displayed the opening text after receiving 8 KiB.
 
 **Limits:** the automated runs used a controlled clock. Run `python3 app/tests/browser.py --foreground` on a visible desktop to measure actual frame intervals. Physical touch, other browser engines and independent usability sessions remain unverified.
 
