@@ -74,6 +74,6 @@ The [sectional mesh](../app/src/features/Detector.tsx), angle arc and interactio
 
 ## Images and visual references
 
-The [README preview](demo.gif) is a 10-second recording of the app captured locally in WebKit on 16 December 2026. It starts with DATA-001 line 2. In **Discover**, the pointer selects the 10–<12 GeV/c² bar (872 pairs) and opens its first pair (line 20, event 90916331). The final view shows the calculated pair mass of 11.290 GeV/c² and the 3D opening angle of 145.3°. The animations are sped up for the demo.
+The [README preview](demo.gif) is an 11-second loop from a local WebKit recording made on 16 December 2026. It starts with DATA-001 line 2. In **Discover**, the pointer selects the 10–<12 GeV/c² bar (872 pairs) and opens its first pair (line 20, event 90916331). The final view shows the calculated pair mass of 11.290 GeV/c² and the 3D opening angle of 145.3°. The animations are sped up for the demo.
 
 Three visual references informed contrast, wire density and spacing. Redistribution rights were not established. No files or artwork from these references are included.
