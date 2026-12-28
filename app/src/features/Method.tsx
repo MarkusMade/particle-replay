@@ -18,7 +18,7 @@ export function Method() {
     }}>
     <header className="section-head"><h1>Data &amp; method</h1>
     <p className="intro">CMS stands for Compact Muon Solenoid. It’s a detector at CERN’s Large Hadron Collider. It records signals from particles produced in collisions.</p>
-    <p className="intro">ParticleReplay is an independent learning project using open CMS data. It is not affiliated with CERN or CMS.</p>
+    <p className="intro">I built ParticleReplay in my spare time as a personal, non-commercial coding project using open CMS data. It is not affiliated with CERN or CMS.</p>
     <button className="method-toggle" onClick={event => {
       event.currentTarget.closest('article')?.querySelectorAll('details').forEach(section => { section.open = !allOpen; });
     }}>{allOpen ? 'Collapse all' : 'Expand all'}</button></header>
