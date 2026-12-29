@@ -14,6 +14,7 @@ assert.deepEqual(directives.sort(), [
   "img-src 'self' data:", "connect-src 'self'", "base-uri 'none'", "form-action 'none'",
 ].sort(), 'Unexpected production policy');
 assert.match(html, /<meta name="referrer" content="no-referrer">/);
+assert.match(html, /<meta name="robots" content="noindex">/);
 const bundles = [...html.matchAll(/(?:src|href)="\.\/(assets\/index-[\w-]+\.(?:js|css))"/g)].map(m => m[1]);
 assert.equal(bundles.filter(file => file.endsWith('.js')).length, 1);
 assert.equal(bundles.filter(file => file.endsWith('.css')).length, 1);

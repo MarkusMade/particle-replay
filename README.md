@@ -1,6 +1,6 @@
 # ParticleReplay
 
-Explore 10,000 proton–proton collisions recorded by CMS at CERN.
+An interactive visualization of 10,000 proton–proton collisions recorded by CMS at CERN.
 
 **[Open ParticleReplay](https://markusmade.github.io/particle-replay/)**
 
