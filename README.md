@@ -2,7 +2,7 @@
 
 An interactive visualization of 10,000 proton–proton collisions recorded by CMS at CERN.
 
-**[Run locally](docs/QUALITY.md#run-locally)**
+**[Download for offline use (ZIP)](https://github.com/MarkusMade/particle-replay/raw/refs/heads/main/ParticleReplay.zip)** · Unzip and open `ParticleReplay.html` in your browser.
 
 ![Watch a collision, select a mass range in Discover and inspect a pair’s mass and opening angle.](docs/demo.gif)
 
