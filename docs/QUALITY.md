@@ -33,24 +33,28 @@ The [science tests](../app/tests/science.test.ts) check the opening angle and ma
 - **Bin edges:** Two calculated masses would round up to the next bin at three decimal places. Replay and Discover show **1.99998** (CSV line 6813) and **9.99970** (line 2514) GeV/c² instead. These extra digits clarify bin membership, not measurement precision.
 - **Peak:** Three consecutive 0.2 GeV/c² windows starting at 2.8, 3.0 and 3.2 contain 342, 942 and 200 pairs. The central window includes 852 opposite-sign and 90 same-sign pairs. A peak near the J/ψ mass cannot identify an individual pair’s parent.
 
-## Developer setup
+## Run locally
 
-Use Node.js 24 and npm from the repository root. The event data are included. Python 3.9+ is required for verification.
+Download and unzip the repository or clone it. With Node.js 24 installed, run these commands from the project folder:
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-npm run dev
+npm run build
 ```
 
-Open [127.0.0.1:5173/particle-replay/](http://127.0.0.1:5173/particle-replay/) or the address printed in the terminal. Stop with **Ctrl+C**.
+Double-click `app/dist/ParticleReplay.html` to open it in your browser. The file includes the event data and works offline. You can move it anywhere.
+
+For development, use `npm run dev` and open the local address printed in the terminal. Stop with **Ctrl+C**.
 
 ## Local checks
 
-Run `npm run check` to test and build `app/dist/`, then `npm run preview` to inspect the production site.
+Run `npm run check` to test and build `app/dist/` (requires Python 3.9+). Use `npm run preview` to inspect the server version locally.
 
-ESLint, 19 Vitest tests, eight Python tests, strict TypeScript and the production build passed on macOS with Node 24.23.0 and npm 11.21.3. The [site checks](../app/tests/site.mjs) verified the content security and referrer policies and served all 17 files byte for byte at both `/particle-replay/` and `/`.
+ESLint, 19 Vitest tests, eight Python tests, strict TypeScript and the production build passed on macOS with Node 24.23.0 and npm 11.21.3. The [site checks](../app/tests/site.mjs) verified the content security and referrer policies, checked the embedded data and notices, and served all 18 files byte for byte at both `/particle-replay/` and `/`.
 
 ## Browser checks
+
+`npm run test:e2e -- --offline` opens the standalone file directly in macOS WebKit. The spectrum, mobile Tracks view and About checks passed without any network requests.
 
 After building, run `npm run test:e2e` on macOS with WebKit and the Swift compiler. The [WebKit matrix](../app/tests/browser.py) passed all 52 cases at 11 viewport sizes on 16 December 2026 with `index-CPrxJ4MX.js`. After the rounding change, the spectrum check and a 390 × 844 capture confirmed that the first bin shows 1.99998 GeV/c² in both the preview and the event list.
 
@@ -60,10 +64,8 @@ All 377 frames of the 1280 × 640 [README preview](demo.gif) were checked agains
 
 **Limits:** the automated runs used a controlled clock. Run `python3 app/tests/browser.py --foreground` on a visible desktop to measure actual frame intervals. Physical touch, other browser engines and independent usability sessions remain unverified.
 
-## Security and hosting
+## Security
 
 On 16 December 2026, `npm audit --package-lock-only --ignore-scripts --audit-level=high` reported no known vulnerabilities. All 162 locked packages matched the [inventory](SBOM.cdx.json). All 136 locally available archives matched their SHA-512 digests; 26 optional packages were absent.
 
-The [data loader](../app/src/data/local.ts) only requests same-origin files, omits credentials and rejects redirects. The app keeps selections in memory and uses no analytics. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) logs visitor IP addresses for security.
-
-The owner starts the [Pages workflow](../.github/workflows/pages.yml) manually on `main`. It audits, builds and tests the project, uploads only `app/dist/` and checks the public Pages URL before deployment. The checks above ran locally.
+The [data loader](../app/src/data/local.ts) reads embedded data in the offline file. On the local server it only requests same-origin files, omits credentials and rejects redirects. The app keeps selections in memory and uses no analytics.

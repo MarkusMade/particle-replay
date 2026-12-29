@@ -29,6 +29,7 @@ class StaticSite(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="Open the standalone HTML without a server.")
     parser.add_argument("--foreground", action="store_true",
                         help="Measure the production viewer on a visible display, without the test clock.")
     args = parser.parse_args()
@@ -39,6 +40,10 @@ def main():
     runner = artifacts / "webkit-runner"
     subprocess.run(["swiftc", "-module-cache-path", str(artifacts / "modules"),
                     "tests/webkit.swift", "-o", str(runner)], cwd=ROOT, check=True)
+    if args.offline:
+        for case, width, height in [("spectrum", 1024, 720), ("tracks-phone", 390, 844), ("method", 1024, 720)]:
+            subprocess.run([str(runner), "offline", case, str(width), str(height)], cwd=ROOT, timeout=90, check=True)
+        return
     handler = functools.partial(StaticSite, directory=str(ROOT / "dist"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)

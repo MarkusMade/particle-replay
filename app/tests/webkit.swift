@@ -3,14 +3,15 @@ import AppKit
 import WebKit
 
 let args = CommandLine.arguments
-guard args.count == 5, let url = URL(string: args[1]), url.host == "127.0.0.1",
-      url.scheme == "http", let width = Double(args[3]), let height = Double(args[4]),
+guard args.count == 5, let url = URL(string: args[1]),
+      args[1] == "offline" || (url.host == "127.0.0.1" && url.scheme == "http"),
+      let width = Double(args[3]), let height = Double(args[4]),
         ["desktop", "laptop", "mobile", "empty", "retry", "first", "first-play", "method", "narrow",
          "guided", "guide-phone", "guide-narrow", "guide-nav", "first-phone", "compare", "compare-phone",
          "beams", "reveal", "track-display", "tracks-phone", "tracks-retry", "sequence", "sequence-phone",
          "moments", "moments-still", "invitation", "contact", "continue", "continue-still", "card",
          "large-text", "large-text-still", "spectrum", "angles", "angles-phone", "foreground"].contains(args[2]) else {
-    fatalError("Expected loopback URL, test case, width and height.")
+    fatalError("Expected loopback URL or offline, test case, width and height.")
 }
 let scenario = args[2]
 let foreground = scenario == "foreground"
@@ -114,7 +115,8 @@ class Navigation: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
                           let png = NSBitmapImageRep(data: bytes)?.representation(using: .png, properties: [:]) else {
                         fail(error?.localizedDescription ?? "snapshot failed")
                     }
-                    let name = "\(scenario)-\(args[3])x\(args[4]).png"
+                    let prefix = args[1] == "offline" ? "offline-" : ""
+                    let name = "\(prefix)\(scenario)-\(args[3])x\(args[4]).png"
                     do { try png.write(to: URL(fileURLWithPath: "test-results/\(name)")) }
                     catch { fail(error.localizedDescription) }
                     exit(0)
@@ -129,5 +131,10 @@ web.navigationDelegate = delegate
 for name in foreground ? ["press", "move", "release"] : ["testDrag", "testTap", "testReturn"] {
     config.userContentController.add(delegate, name: name)
 }
-web.load(URLRequest(url: url))
+if args[1] == "offline" {
+    let file = URL(fileURLWithPath: "dist/ParticleReplay.html")
+    web.loadFileURL(file, allowingReadAccessTo: file)
+} else {
+    web.load(URLRequest(url: url))
+}
 app.run()

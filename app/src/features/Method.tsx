@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { RecordLink } from './RecordLink';
 
 export function Method() {
+  const notices = document.querySelector<HTMLMetaElement>('meta[name="notices"]')?.content;
   const requested = useRef<Element | null>(null);
   const [allOpen, setAllOpen] = useState(false);
   return <article className="method"
@@ -31,7 +32,8 @@ export function Method() {
         <dd><RecordLink record={300}/> · <a href="https://doi.org/10.7483/OPENDATA.CMS.N9MJ.QEEC">DOI: 10.7483/OPENDATA.CMS.N9MJ.QEEC</a></dd></div>
     </dl>
     <p className="source-credit">Both records: Thomas McCauley (2014), CERN Open Data Portal. Data: CC0 1.0.</p>
-    <p><a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.md`}>Data and software notices</a></p>
+    <p><a href={notices ? `data:text/plain;charset=utf-8,${notices}` : `${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.md`}
+      download={notices ? 'THIRD_PARTY_NOTICES.md' : undefined}>Data and software notices</a></p>
     <p className="source-credit">AI tools helped write and test the app’s code.</p>
     </details>
     <details><summary>Which events are included?</summary>

@@ -42,9 +42,14 @@ const tap = async element => {
   assert(clicked.isTrusted && element.contains(clicked.target), `Tap hit ${clicked.target.tagName} instead of ${element.textContent}`);
 };
 const checkWidth = () => assert(document.documentElement.scrollWidth <= innerWidth, 'Horizontal overflow');
+const offline = location.protocol === 'file:';
 const clean = () => {
   assert(!testErrors.length, testErrors.join('; '));
   const resources = performance.getEntriesByType('resource').map(e => e.name);
+  if (offline) {
+    assert(!testRequests.length && resources.every(s => s.startsWith('data:')), 'Offline file requested a resource');
+    return;
+  }
   assert(['/', '/particle-replay/'].includes(location.pathname), 'Unexpected site path');
   const base = location.origin + location.pathname;
   assert([...resources, ...testRequests].every(s => s.startsWith(base) || s.startsWith('data:')), 'Unexpected request');
@@ -761,7 +766,7 @@ if (['track-display', 'tracks-phone', 'tracks-retry'].includes(testScenario)) {
     observer.disconnect();
     assert(!geometryWrites && stepHiddenFrame(performance.now()) === 0, 'Idle scan or geometry still updating');
   }
-  const expectedRequests = testScenario === 'tracks-retry' ? 3 : 2;
+  const expectedRequests = offline ? 0 : testScenario === 'tracks-retry' ? 3 : 2;
   const measuredTracks = tracks().length;
   assert(testRequests.length === expectedRequests, 'Unexpected data download in track display');
   await click('Back to collision');
@@ -1100,8 +1105,14 @@ if (testScenario === 'method') {
   const credits = document.querySelector('.source-list').closest('details');
   assert(!credits.open && !document.querySelector('.method details[open]'), 'Long method sections open by default');
   await tap(credits.querySelector('summary'));
-  const notices = credits.querySelector('a[href$="THIRD_PARTY_NOTICES.md"]');
-  assert(notices?.href === new URL('THIRD_PARTY_NOTICES.md', location.href).href, 'Incorrect notice path');
+  if (offline) {
+    const notices = credits.querySelector('a[download="THIRD_PARTY_NOTICES.md"]');
+    assert(notices?.href.startsWith('data:text/plain') && decodeURIComponent(notices.href).includes('Copyright (c) 2026 MarkusMade'),
+      'Missing offline notices');
+  } else {
+    const notices = credits.querySelector('a[href$="THIRD_PARTY_NOTICES.md"]');
+    assert(notices?.href === new URL('THIRD_PARTY_NOTICES.md', location.href).href, 'Incorrect notice path');
+  }
   const source = document.querySelector('.method a[href="https://github.com/markusmade/particle-replay"]');
   assert(source?.getBoundingClientRect().width, 'Missing project link from the demo');
   for (const [record, doi] of [[700, '10.7483/OPENDATA.CMS.CB8H.MFFA'], [300, '10.7483/OPENDATA.CMS.N9MJ.QEEC']]) {
